@@ -2,7 +2,7 @@ name: Publish Running Atlas to GitHub Pages
 
 on:
   push:
-    branches: [codex/github-pages-demo]
+    branches: [main]
     paths:
       - frontend/**
       - .github/workflows/pages.yml
