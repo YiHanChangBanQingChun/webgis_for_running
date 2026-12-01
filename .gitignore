@@ -2,6 +2,7 @@ data/running/
 data/newdata*/
 data/processed/
 data/processed-backup-*/
+data/diagnostics/
 data/.import-*/
 backend/output/
 frontend/node_modules/

@@ -17,7 +17,7 @@
 | data/running | 旧576个原始FIT | 保留 |
 | data/newdata20261009 | 新630个原始FIT及ZIP | 只读导入；自动选择最新已解压export目录 |
 | data/processed | 页面与API实际读取的数据 | 完整导出在暂存目录重建，质量通过才替换 |
-| data/processed-backup-* | 上一版完整派生数据 | 可恢复；不提交Git |
+| data/processed-backup-* | 最近一次完整派生数据 | 保留最近一份；旧快照经核对被覆盖后可清理；不提交Git |
 | data/activity-overrides.json | 经用户确认的混合/排除活动说明 | 提交规则；不覆盖原始FIT |
 | tools/training | 训练跟踪唯一源码与测试 | 父目录训练工具为兼容入口，数据默认读取兄弟training_database |
 
@@ -53,7 +53,7 @@ RUNNING_WEBGIS_DATA_DIR=/完整路径/processed ./start_development.sh
 
 完整导出导入会严格使用指定导出的活动集合，不混入旧导出已不存在的活动。SHA-256相同的全量归档可复用，改变的文件会重新解析；部分解析会尝试fitdecode恢复。refresh_data在独立目录完成所有派生和质量检查，失败时原数据仍可用，并保留失败暂存目录供诊断。导入期间应关闭开发服务器；完成后重新启动以刷新缓存。锁目录data/.import-lock防止并发导入；异常断电后确认没有导入进程再移除该空锁。
 
-回滚：停止服务，将data/processed改名保留，再把所需data/processed-backup-*改名为data/processed后重启。不要删除原始FIT或唯一备份。
+回滚：停止服务，将data/processed改名保留，再把最近的data/processed-backup-*改名为data/processed后重启。不要删除原始FIT或唯一完整备份。数据目录清理记录见[2026-12-01记录](cleanup-2026-12-01.md)。
 
 ## 时区与训练口径
 
