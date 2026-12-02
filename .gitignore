@@ -18,3 +18,14 @@ __pycache__/
 *.sqlite3
 data/.import-lock/
 pages/
+
+# 阶段 03：数据库凭据与备份，均不得进入 Git
+deployment/**/.env.db*
+**/*.dump
+**/*.backup
+backups/
+
+# 阶段 06：验证报告含活动 ID，属于个人数据，不进入 Git
+data/validation-report.json
+
+.workbuddy*

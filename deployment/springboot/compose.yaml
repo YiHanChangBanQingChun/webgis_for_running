@@ -1,5 +1,30 @@
 name: running-webgis-springboot-fullstack
 services:
+  db:
+    image: kartoza/postgis:18-3.7--v2026.11.15
+    env_file:
+      - ./.env.db
+    environment:
+      POSTGRES_DBNAME: running_webgis
+      POSTGRES_MULTIPLE_EXTENSIONS: postgis
+      DATADIR_RECREATE_MODE: never
+    volumes:
+      - db_data:/var/lib/postgresql
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DBNAME"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
   api:
     image: running-webgis-springboot:${SPRING_IMAGE_TAG:-1.0}
     environment:
@@ -53,3 +78,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+volumes:
+  db_data:
