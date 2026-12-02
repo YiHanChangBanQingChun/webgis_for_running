@@ -1,6 +1,6 @@
 package dev.runningatlas.api.system;
 
-import dev.runningatlas.api.activity.ActivityRepository;
+import dev.runningatlas.api.activity.ActivityDataRepository;
 import dev.runningatlas.api.common.DataReadinessService;
 
 import org.springframework.http.HttpStatus;
@@ -21,7 +21,7 @@ import tools.jackson.databind.node.ObjectNode;
 @RestController
 @RequestMapping("/api")
 public class SystemDataController {
-    private final ActivityRepository repository;
+    private final ActivityDataRepository repository;
     private final DataReadinessService readiness;
 
     /**
@@ -30,7 +30,7 @@ public class SystemDataController {
      * @param repository 只读派生文件访问层，由 Spring 注入
      * @param readiness 统一数据就绪检查服务，由 Spring 注入
      */
-    public SystemDataController(ActivityRepository repository, DataReadinessService readiness) {
+    public SystemDataController(ActivityDataRepository repository, DataReadinessService readiness) {
         this.repository = repository;
         this.readiness = readiness;
     }

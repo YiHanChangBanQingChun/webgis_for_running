@@ -24,7 +24,7 @@ import java.util.TreeMap;
  */
 @Service
 public class ActivityInsightsService {
-    private final ActivityRepository repository;
+    private final ActivityDataRepository repository;
     private final DataReadinessService readiness;
 
     /**
@@ -33,7 +33,7 @@ public class ActivityInsightsService {
      * @param repository 只读派生文件访问层，由 Spring 注入
      * @param readiness 统一数据就绪检查服务，由 Spring 注入
      */
-    public ActivityInsightsService(ActivityRepository repository, DataReadinessService readiness) {
+    public ActivityInsightsService(ActivityDataRepository repository, DataReadinessService readiness) {
         this.repository = repository;
         this.readiness = readiness;
     }

@@ -1,6 +1,6 @@
 package dev.runningatlas.api.common;
 
-import dev.runningatlas.api.activity.ActivityRepository;
+import dev.runningatlas.api.activity.ActivityDataRepository;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -14,14 +14,14 @@ import tools.jackson.databind.node.ObjectNode;
  */
 @Service
 public class DataReadinessService {
-    private final ActivityRepository repository;
+    private final ActivityDataRepository repository;
 
     /**
      * 通过构造器接收依赖；Spring 创建组件时自动提供这些实例，无需手工 new。
      *
      * @param repository 只读派生文件访问层，由 Spring 注入
      */
-    public DataReadinessService(ActivityRepository repository) {
+    public DataReadinessService(ActivityDataRepository repository) {
         this.repository = repository;
     }
 

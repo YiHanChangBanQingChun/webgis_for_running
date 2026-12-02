@@ -1,6 +1,6 @@
 package dev.runningatlas.api.exploration;
 
-import dev.runningatlas.api.activity.ActivityRepository;
+import dev.runningatlas.api.activity.ActivityDataRepository;
 import dev.runningatlas.api.common.ApiException;
 import dev.runningatlas.api.common.DataReadinessService;
 import dev.runningatlas.api.common.JsonValues;
@@ -25,7 +25,7 @@ import java.util.List;
  */
 @Service
 public class HeatGridService {
-    private final ActivityRepository repository;
+    private final ActivityDataRepository repository;
     private final DataReadinessService readiness;
 
     /**
@@ -34,7 +34,7 @@ public class HeatGridService {
      * @param repository 只读派生文件访问层，由 Spring 注入
      * @param readiness 统一数据就绪检查服务，由 Spring 注入
      */
-    public HeatGridService(ActivityRepository repository, DataReadinessService readiness) {
+    public HeatGridService(ActivityDataRepository repository, DataReadinessService readiness) {
         this.repository = repository;
         this.readiness = readiness;
     }

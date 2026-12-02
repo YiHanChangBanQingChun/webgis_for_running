@@ -48,6 +48,16 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
+		<!-- 阶段 07：数据库数据源使用 Spring JDBC 与 PostgreSQL 驱动；参数化 SQL 由 JdbcTemplate 提供。 -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jdbc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
 
 		<!-- 开发期辅助工具；optional 避免被依赖本项目的其他工程传递引入。 -->
 		<dependency>

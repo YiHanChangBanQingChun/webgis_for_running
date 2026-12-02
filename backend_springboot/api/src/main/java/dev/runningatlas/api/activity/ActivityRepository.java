@@ -3,6 +3,7 @@ package dev.runningatlas.api.activity;
 import dev.runningatlas.api.common.ApiException;
 import dev.runningatlas.api.config.RunningWebgisProperties;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
 
@@ -26,7 +27,8 @@ import java.util.regex.Pattern;
  * <p>统一封装 JSON 解析、路径校验和缓存。文件大小或修改时间改变时重新读取。 缓存中的 JSON 节点会被共享，调用方应只读，修改结果时应新建响应对象。
  */
 @Repository
-public class ActivityRepository {
+@ConditionalOnProperty(name = "running-webgis.data-source", havingValue = "json", matchIfMissing = true)
+public class ActivityRepository implements ActivityDataRepository {
     private static final Pattern SAFE_ID = Pattern.compile("^[A-Za-z0-9_-]+$");
     private final Path dataDirectory;
     private final ObjectMapper objectMapper;
